@@ -12,7 +12,7 @@ Parameter description of `ListViewObserver`:
 | `autoTriggerObserveTypes` | `no`       | Used to set types those can trigger observe automatically                                                                                                                               |
 | `triggerOnObserveType`    | `no`       | Used to set the prerequisite for triggering [onObserve] callback and [onObserveAll] callback                                                                                            |
 
-#### Method 1: General (Recommended)
+## Method 1: General (Recommended)
 
 > It is relatively simple to use and has a wide application range. In general, only this method is needed
 
@@ -71,7 +71,7 @@ Parameter description of `dispatchOnceObserve`:
 
 Its return value can directly get the result of observation!
 
-#### Method 2: Specify `BuildContext` for `Sliver`
+## Method 2: Specify `BuildContext` for `Sliver`
 
 > Relatively complex to use, the scope of application is small, there are more than one `Sliver` is possible to use this method
 
@@ -129,7 +129,7 @@ ListViewOnceObserveNotification().dispatch(_sliverListViewContext);
   
 </details>
 
-#### 1.1、Parameter `autoTriggerObserveTypes`
+## 1.1、Parameter `autoTriggerObserveTypes`
 
 Used to set types those can trigger observe automatically, defined as follows:
 
@@ -155,7 +155,7 @@ Description of enum values as follow：
 | `scrollUpdate` | when a `[Scrollable]` widget has changed its scroll position. |
 | `scrollEnd`    | when a `[Scrollable]` widget has stopped scrolling.           |
 
-#### 1.2、Parameter `triggerOnObserveType`
+## 1.2、Parameter `triggerOnObserveType`
 
 Used to set the prerequisite for triggering [onObserve] callback and [onObserveAll] callback, defined as follows:
 
@@ -179,7 +179,7 @@ Description of enum values as follow：
 | `directly`              | The callback `onObserve` will be called directly when getting observed result for scrollView.                          |
 | `displayingItemsChange` | The callback `onObserve` will be called when child widget comes in and out or when the number of child widget changes. |
 
-#### 1.3、Callback `onObserveViewport`
+## 1.3、Callback `onObserveViewport`
 
 > Only `CustomScrollView` is supported.
 
@@ -207,7 +207,7 @@ SliverViewObserver(
   },
 )
 ```
-#### 1.4、Callback `customTargetRenderSliverType`
+## 1.4、Callback `customTargetRenderSliverType`
 
 > Only `ListViewObserver` and `GridViewObserver` are supported.
 
@@ -220,7 +220,7 @@ customTargetRenderSliverType: (renderObj) {
 },
 ```
 
-#### 1.5、Callback `customHandleObserve`
+## 1.5、Callback `customHandleObserve`
 
 This callback is used to customize the observation logic and is used when the built-in observation logic does not meet your needs.
 
@@ -238,7 +238,7 @@ customHandleObserve: (context) {
 },
 ```
 
-#### 1.6、Callback `extendedHandleObserve`
+## 1.6、Callback `extendedHandleObserve`
 
 > Only `SliverViewObserver` is supported.
 
