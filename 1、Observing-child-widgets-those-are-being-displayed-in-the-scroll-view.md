@@ -1,3 +1,9 @@
+
+
+
+
+
+## Usage
 Parameter description of `ListViewObserver`:
 
 | `Parameter`               | `Required` | `Description`                                                                                                                                                                           |
@@ -12,7 +18,7 @@ Parameter description of `ListViewObserver`:
 | `autoTriggerObserveTypes` | `no`       | Used to set types those can trigger observe automatically                                                                                                                               |
 | `triggerOnObserveType`    | `no`       | Used to set the prerequisite for triggering [onObserve] callback and [onObserveAll] callback                                                                                            |
 
-## Method 1: General (Recommended)
+### Method 1: General (Recommended)
 
 > It is relatively simple to use and has a wide application range. In general, only this method is needed
 
@@ -71,7 +77,7 @@ Parameter description of `dispatchOnceObserve`:
 
 Its return value can directly get the result of observation!
 
-## Method 2: Specify `BuildContext` for `Sliver`
+### Method 2: Specify `BuildContext` for `Sliver`
 
 > Relatively complex to use, the scope of application is small, there are more than one `Sliver` is possible to use this method
 
@@ -129,7 +135,7 @@ ListViewOnceObserveNotification().dispatch(_sliverListViewContext);
   
 </details>
 
-## 1.1、Parameter `autoTriggerObserveTypes`
+### 1.1、Parameter `autoTriggerObserveTypes`
 
 Used to set types those can trigger observe automatically, defined as follows:
 
@@ -155,7 +161,7 @@ Description of enum values as follow：
 | `scrollUpdate` | when a `[Scrollable]` widget has changed its scroll position. |
 | `scrollEnd`    | when a `[Scrollable]` widget has stopped scrolling.           |
 
-## 1.2、Parameter `triggerOnObserveType`
+### 1.2、Parameter `triggerOnObserveType`
 
 Used to set the prerequisite for triggering [onObserve] callback and [onObserveAll] callback, defined as follows:
 
@@ -179,7 +185,7 @@ Description of enum values as follow：
 | `directly`              | The callback `onObserve` will be called directly when getting observed result for scrollView.                          |
 | `displayingItemsChange` | The callback `onObserve` will be called when child widget comes in and out or when the number of child widget changes. |
 
-## 1.3、Callback `onObserveViewport`
+### 1.3、Callback `onObserveViewport`
 
 > Only `CustomScrollView` is supported.
 
@@ -207,7 +213,7 @@ SliverViewObserver(
   },
 )
 ```
-## 1.4、Callback `customTargetRenderSliverType`
+### 1.4、Callback `customTargetRenderSliverType`
 
 > Only `ListViewObserver` and `GridViewObserver` are supported.
 
@@ -220,7 +226,7 @@ customTargetRenderSliverType: (renderObj) {
 },
 ```
 
-## 1.5、Callback `customHandleObserve`
+### 1.5、Callback `customHandleObserve`
 
 This callback is used to customize the observation logic and is used when the built-in observation logic does not meet your needs.
 
@@ -238,7 +244,7 @@ customHandleObserve: (context) {
 },
 ```
 
-## 1.6、Callback `extendedHandleObserve`
+### 1.6、Callback `extendedHandleObserve`
 
 > Only `SliverViewObserver` is supported.
 
@@ -254,3 +260,63 @@ extendedHandleObserve: (context) {
   return null;
 },
 ```
+
+
+## Model Property
+
+### `ObserveModel`
+
+> The base class of the observing data.
+
+| Property                   | Type           | Desc                                                         |
+| -------------------------- | -------------- | ------------------------------------------------------------ |
+| `sliver`                   | `RenderSliver` | The target sliver.                                           |
+| `visible`                  | `bool`         | Whether this sliver should be painted.                       |
+| `displayingChildIndexList` | `List<int>`    | Stores index list for children widgets those are displaying. |
+| `axis`                     | `Axis`         | The axis of sliver.                                          |
+| `scrollOffset`             | `double`       | The scroll offset of sliver.                                 |
+
+### `ListViewObserveModel`
+
+> A special observing models which inherits from the `ObserveModel` for `ListView` and `SliverList`.
+
+| Property                   | Type                                        | Desc                                                             |
+| -------------------------- | ------------------------------------------- | ---------------------------------------------------------------- |
+| `sliver`                   | `RenderSliverMultiBoxAdaptor`               | The target sliverList.                                           |
+| `firstChild`               | `ListViewObserveDisplayingChildModel`       | The observing data of the first child widget that is displaying. |
+| `displayingChildModelList` | `List<ListViewObserveDisplayingChildModel>` | Stores observing model list of displaying children widgets.      |
+
+### `GridViewObserveModel`
+
+> A special observing models which inherits from the `ObserveModel` for `GridView` and `SliverGrid`.
+
+| Property                   | Type                                        | Desc                                                         |
+| -------------------------- | ------------------------------------------- | ------------------------------------------------------------ |
+| `sliverGrid`               | `RenderSliverGrid`                          | The target sliverGrid.                                       |
+| `firstGroupChildList`      | `List<GridViewObserveDisplayingChildModel>` | The observing datas of first group displaying child widgets. |
+| `displayingChildModelList` | `List<GridViewObserveDisplayingChildModel>` | Stores observing model list of displaying children widgets.  |
+
+### `ObserveDisplayingChildModel`
+
+> Data information about the child widget that is currently being displayed.
+
+| Property       | Type           | Desc                                            |
+| -------------- | -------------- | ----------------------------------------------- |
+| `sliver`       | `RenderSliver` | The target sliverList.                          |
+| `index`        | `int`          | The index of child widget.                      |
+| `renderObject` | `RenderBox`    | The renderObject `[RenderBox]` of child widget. |
+
+### `ObserveDisplayingChildModelMixin`
+
+> The currently displayed child widgets data information, is for `ObserveDisplayingChildModel` supplement.
+
+| Property                   | Type     | Desc                                                            |
+| -------------------------- | -------- | --------------------------------------------------------------- |
+| `axis`                     | `Axis`   | The axis of sliver.                                             |
+| `size`                     | `Size`   | The size of child widget.                                       |
+| `mainAxisSize`             | `double` | The size of child widget on the main axis.                      |
+| `scrollOffset`             | `double` | The scroll offset of sliver.                                    |
+| `layoutOffset`             | `double` | The layout offset of child widget.                              |
+| `leadingMarginToViewport`  | `double` | The margin from the top of the child widget to the viewport.    |
+| `trailingMarginToViewport` | `double` | The margin from the bottom of the child widget to the viewport. |
+| `displayPercentage`        | `double` | The display percentage of the current widget.                   |
