@@ -5,7 +5,7 @@ The recommendations are as follows:
 - For scrollView such as detail page, it is recommended to set `cacheExtent` to `double.maxFinite`.
 - If child widgets are dynamic height in scrollView, it is recommended that setting `cacheExtent` to a large and reasonable value depending on your situation.
 
-#### 2.1、Basic usage
+## 2.1、Basic usage
 
 Create and use instance of `ScrollController` normally.
 
@@ -46,7 +46,7 @@ observerController.animateTo(
 );
 ```
 
-#### 2.2、Parameter `padding`
+## 2.2、Parameter `padding`
 
 If your ListView or GridView uses its padding parameter, you need to sync that value as well! Such as:
 
@@ -61,7 +61,7 @@ observerController.jumpTo(index: 1, padding: _padding);
 
 ⚠ Do not use `SliverPadding` in `CustomScrollView`.
 
-#### 2.3、Parameter `isFixedHeight` 
+## 2.3、Parameter `isFixedHeight` 
 
 If the height of a list child widget is fixed, it is recommended to use the 'isFixedHeight' parameter to improve performance.
 
@@ -112,7 +112,7 @@ observerController.animateTo(
 ```
 
 
-#### 2.4、Parameter `offset`
+## 2.4、Parameter `offset`
 
 > Used to set the whole scrollView offset when scrolling to a specified index.
 
@@ -144,7 +144,7 @@ observerController.animateTo(
 );
 ```
 
-#### 2.5、Parameter `alignment`
+## 2.5、Parameter `alignment`
 
 The `alignment` specifies the desired position for the leading edge of the child widget. It must be a value in the range `[0.0, 1.0]`. Such as:
 
@@ -152,13 +152,13 @@ The `alignment` specifies the desired position for the leading edge of the child
 - `alignment: 0.5` : Scrolling to the `middle` position of the child widget.
 - `alignment: 1` : Scrolling to the `tail` position of the child widget.
 
-#### 2.6、Property `cacheJumpIndexOffset`
+## 2.6、Property `cacheJumpIndexOffset`
 
 For performance reasons, `ScrollController` will caches the child's information by default when the listView `jump` or `animate` to the specified location, so that it can be used next time directly.
 
 However, in scence where the height of child widget is always changing dynamically, this will cause unnecessary trouble, so you can turn this off by setting the `cacheJumpIndexOffset` property to `false`.
 
-#### 2.7、Method `clearIndexOffsetCache`
+## 2.7、Method `clearIndexOffsetCache`
 
 You can use the `clearIndexOffsetCache` method if you want to preserve the cache function of scrolling and only want to clear the cache in certain cases.
 
@@ -171,7 +171,7 @@ clearIndexOffsetCache(BuildContext? sliverContext) {
 
 The parameter `sliverContext` needs to be passed only if you manage `ScrollView`'s `BuildContext` by yourself.
 
-#### 2.8、Initial index location
+## 2.8、Initial index location
 
 - Method 1: `initialIndex`
 
