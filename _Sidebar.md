@@ -2,7 +2,7 @@
 
 - [Example/示例](https://github.com/LinXunFeng/flutter_scrollview_observer/wiki/Example)
 
-## [Englist](https://github.com/LinXunFeng/flutter_scrollview_observer/wiki)
+## [English](https://github.com/LinXunFeng/flutter_scrollview_observer/wiki)
 
 - [Home](https://github.com/LinXunFeng/flutter_scrollview_observer/wiki)
 - [1、Observing child widgets those are being displayed in the scroll view](https://github.com/LinXunFeng/flutter_scrollview_observer/wiki/1%E3%80%81Observing-child-widgets-those-are-being-displayed-in-the-scroll-view)
