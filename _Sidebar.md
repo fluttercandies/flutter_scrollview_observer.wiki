@@ -1,6 +1,6 @@
 # Wiki
 
-## Englist
+## [Englist](https://github.com/LinXunFeng/flutter_scrollview_observer/wiki)
 
 - [Home](https://github.com/LinXunFeng/flutter_scrollview_observer/wiki)
 - [1、Observing child widgets those are being displayed in the scroll view](https://github.com/LinXunFeng/flutter_scrollview_observer/wiki/1%E3%80%81Observing-child-widgets-those-are-being-displayed-in-the-scroll-view)
@@ -8,7 +8,7 @@
 - [3、Chat Observer](https://github.com/LinXunFeng/flutter_scrollview_observer/wiki/3%E3%80%81Chat-Observer)
 
 
-## 中文
+## [中文](https://github.com/LinXunFeng/flutter_scrollview_observer/wiki/%E9%A6%96%E9%A1%B5)
 
 - [首页](https://github.com/LinXunFeng/flutter_scrollview_observer/wiki/%E9%A6%96%E9%A1%B5)
 - [1、监听滚动视图中正在显示的子部件](https://github.com/LinXunFeng/flutter_scrollview_observer/wiki/1%E3%80%81%E7%9B%91%E5%90%AC%E6%BB%9A%E5%8A%A8%E8%A7%86%E5%9B%BE%E4%B8%AD%E6%AD%A3%E5%9C%A8%E6%98%BE%E7%A4%BA%E7%9A%84%E5%AD%90%E9%83%A8%E4%BB%B6)
