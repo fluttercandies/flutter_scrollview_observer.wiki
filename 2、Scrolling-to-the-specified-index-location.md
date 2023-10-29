@@ -46,6 +46,37 @@ observerController.animateTo(
 );
 ```
 
+If you use `CustomScrollView` and its `slivers` contain `SliverList` and `SliverGrid`, this is also supported, but you need to use `SliverViewObserver`, and pass the corresponding `BuildContext` to distinguish the corresponding `Sliver` when calling the scroll method.
+
+```dart
+SliverViewObserver(
+  controller: observerController,
+  child: CustomScrollView(
+    controller: scrollController,
+    slivers: [
+      _buildSliverListView1(),
+      _buildSliverListView2(),
+    ],
+  ),
+  sliverListContexts: () {
+    return [
+      if (_sliverViewCtx1 != null) _sliverViewCtx1!,
+      if (_sliverViewCtx2 != null) _sliverViewCtx2!,
+    ];
+  },
+  ...
+)
+```
+
+```dart
+observerController.animateTo(
+  sliverContext: _sliverViewCtx2, // _sliverViewCtx1
+  index: 10,
+  duration: const Duration(milliseconds: 300),
+  curve: Curves.easeInOut,
+);
+```
+
 ## 2.2、Parameter `padding`
 
 If your ListView or GridView uses its padding parameter, you need to sync that value as well! Such as:
@@ -80,37 +111,26 @@ observerController.animateTo(
 );
 ```
 
-If you use `CustomScrollView` and its `slivers` contain `SliverList` and `SliverGrid`, this is also supported, but you need to use `SliverViewObserver`, and pass the corresponding `BuildContext` to distinguish the corresponding `Sliver` when calling the scroll method.
+It should be noted that if your ScrollView is built by third-party package, you may need to use the `renderSliverType` parameter to specify the processing method. If sliver is `SliverList` and `SliverGrid`, you do not need to specify it.
+
+Type of `renderSliverType`:
 
 ```dart
-SliverViewObserver(
-  controller: observerController,
-  child: CustomScrollView(
-    controller: scrollController,
-    slivers: [
-      _buildSliverListView1(),
-      _buildSliverListView2(),
-    ],
-  ),
-  sliverListContexts: () {
-    return [
-      if (_sliverViewCtx1 != null) _sliverViewCtx1!,
-      if (_sliverViewCtx2 != null) _sliverViewCtx2!,
-    ];
-  },
-  ...
-)
+enum ObserverRenderSliverType {
+  list,
+  grid,
+}
 ```
 
+For example, the waterfall flow view built by `waterfall_flow` needs to specify `renderSliverType` as `ObserverRenderSliverType.grid` when calling the `jumpTo` method.
+
 ```dart
-observerController.animateTo(
-  sliverContext: _sliverViewCtx2, // _sliverViewCtx1
-  index: 10,
-  duration: const Duration(milliseconds: 300),
-  curve: Curves.easeInOut,
+observerController.jumpTo(
+  index: 13,
+  isFixedHeight: true,
+  renderSliverType: ObserverRenderSliverType.grid,
 );
 ```
-
 
 ## 2.4、Parameter `offset`
 
