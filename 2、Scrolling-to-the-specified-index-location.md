@@ -94,7 +94,7 @@ observerController.jumpTo(index: 1, padding: _padding);
 
 If the height of a list child widget is fixed, it is recommended to use the 'isFixedHeight' parameter to improve performance.
 
-⚠ Currently only `ListView` or `SliverList` is supported.
+> This feature has supported `ListView/SliverList`, `GridView/SliverGrid` and other `ScrollView` built by third-party package since version `1.17.0`. The previous version only supported `ListView/SliverList`.
 
 ```dart
 // Jump to the specified index position without animation.
