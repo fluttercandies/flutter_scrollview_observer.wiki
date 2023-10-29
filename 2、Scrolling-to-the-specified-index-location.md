@@ -90,8 +90,6 @@ GridView.builder(padding: _padding, ...);
 observerController.jumpTo(index: 1, padding: _padding);
 ```
 
-⚠ Do not use `SliverPadding` in `CustomScrollView`.
-
 ## 2.3、Parameter `isFixedHeight` 
 
 If the height of a list child widget is fixed, it is recommended to use the 'isFixedHeight' parameter to improve performance.
