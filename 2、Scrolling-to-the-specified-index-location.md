@@ -252,3 +252,46 @@ ObserverIndexPositionModel({
 | `alignment`     | `double`                               | The alignment specifies the desired position for the leading edge of the child widget. It must be a value in the range `[0.0, 1.0]`. Defaults to `1.0` |
 | `offset`        | `double Function(double targetOffset)` | Use this property when locating position needs an offset.                                                                                              |
 | `padding`       | `EdgeInsets`                           | If your ListView or GridView uses its padding parameter, you need to sync that value as well! Otherwise it is not required.                            |
+
+## 2.9、Scroll state
+
+Starting from version `1.18.0`, some new scrolling notifications have been added to facilitate listening of scrolling state. Note that they will only be emitted after the `jumpTo` method or `animateTo` method of `ObserverController` is called.
+
+
+|Notification|Desc|
+|-|-|
+|`ObserverScrollStartNotification`|Start executing the scrolling task, the target `item` has not been found yet|
+|`ObserverScrollInterruptionNotification`|The scrolling task is interrupted, such as: a non-existent index is passed in, there is no `ScrollController`, etc.|
+|`ObserverScrollDecisionNotification`|The scrolling task decision is completed, the target `item` is currently found.|
+|`ObserverScrollEndNotification`|The scrolling task is end normally|
+
+The above notifications all extend from `ObserverScrollNotification` and can be used as the generic type required by `NotificationListener`.
+
+
+Notification sequence:
+`ObserverScrollStartNotification` -> `ObserverScrollDecisionNotification` -> `ObserverScrollEndNotification`.
+
+> `ObserverScrollInterruptionNotification` does not participate in the above sequence. It will be issued when the scrolling conditions are not met. After it is issued, the scrolling task will end and no other notifications will be posted!
+
+```dart
+NotificationListener<ObserverScrollNotification>(
+  child: widget,
+  onNotification: (notification) {
+    if (notification is ObserverScrollStartNotification) {
+      
+    } else if (notification is ObserverScrollInterruptionNotification) {
+      
+    } else if (notification is ObserverScrollDecisionNotification) {
+      
+    } else if (notification is ObserverScrollEndNotification) {
+      
+    }
+    return true;
+  },
+);
+```
+
+The `jumpTo` method and `animateTo` method also officially support `await` in the `1.18.0` version. There are two possibilities for the result after `await`:
+1. Interruption (same as `ObserverScrollInterruptionNotification`)
+2. End normally (same as `ObserverScrollEndNotification`)
+
