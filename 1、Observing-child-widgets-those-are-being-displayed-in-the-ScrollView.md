@@ -213,6 +213,25 @@ SliverViewObserver(
   },
 )
 ```
+
+> It should be noted that the `sliverContexts` parameter here is passed in the `BuildContext` of each outer `Sliver`!
+
+In the following structure, we need to use `BuildContext` of `SliverPadding` instead of `BuildContext` of `SliverList`.
+
+```dart
+SliverPadding(
+  padding: EdgeInsets.only(bottom: 10),
+  sliver: SliverList(
+    delegate: SliverChildBuilderDelegate(
+      (context, index) {
+        ...
+      },
+      ...
+    ),
+  ),
+);
+```
+
 ### 1.4、Callback `customTargetRenderSliverType`
 
 > Only `ListViewObserver` and `GridViewObserver` are supported.
