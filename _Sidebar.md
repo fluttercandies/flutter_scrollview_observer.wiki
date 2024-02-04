@@ -5,7 +5,7 @@
 ## [English](https://github.com/LinXunFeng/flutter_scrollview_observer/wiki)
 
 - [Home](https://github.com/LinXunFeng/flutter_scrollview_observer/wiki)
-- [1、Observing child widgets those are being displayed in the scroll view](https://github.com/fluttercandies/flutter_scrollview_observer/wiki/1%E3%80%81Observing-child-widgets-those-are-being-displayed-in-the-ScrollView)
+- [1、Observing child widgets those are being displayed in the ScrollView](https://github.com/fluttercandies/flutter_scrollview_observer/wiki/1%E3%80%81Observing-child-widgets-those-are-being-displayed-in-the-ScrollView)
 - [2、Scrolling to the specified index location](https://github.com/LinXunFeng/flutter_scrollview_observer/wiki/2%E3%80%81Scrolling-to-the-specified-index-location)
 - [3、Chat Observer](https://github.com/LinXunFeng/flutter_scrollview_observer/wiki/3%E3%80%81Chat-Observer)
 
