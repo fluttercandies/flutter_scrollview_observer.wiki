@@ -80,6 +80,12 @@ _addMessage(int count) {
 
 Note: This feature relies on the latest message view before the message is inserted as a reference to calculate the offset, so if too many messages are inserted at once and the reference message view cannot be rendered, this feature will fail, and you need to try to avoid this problem by setting a reasonable value for `cacheExtent` of `ScrollView` by yourself!
 
+The size calculation of cacheExtent can refer to the following formula: 
+
+```
+cacheExtent = [maximum height of a message] * [number of messages inserted at one time] + 200
+```
+
 ## 3.2、The result callback for processing chat position.
 
 ```dart
