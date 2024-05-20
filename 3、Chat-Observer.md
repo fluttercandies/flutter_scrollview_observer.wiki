@@ -126,43 +126,55 @@ If your generative messages are discontinuous, or there are generative message u
 
 ```dart
 chatObserver.standby(
-  changeCount: 1,
   mode: ChatScrollObserverHandleMode.specified,
-  refItemRelativeIndex: 2,
-  refItemRelativeIndexAfterUpdate: 2,
+  refIndexType: ChatScrollObserverRefIndexType.relativeIndexStartFromCacheExtent,
+  refItemIndex: 2,
+  refItemIndexAfterUpdate: 2,
 );
 ```
 
 1. Set `mode` to `.specified`.
-2. Set `refItemRelativeIndex` to relative index of the referenced `item` before the update.
-3. Set `refItemRelativeIndexAfterUpdate` to relative index of the referenced `item` after the update.
+2. Set `refItemIndex` to relative index of the referenced `item` before the update.
+3. Set `refItemIndexAfterUpdate` to relative index of the referenced `item` after the update.
 
-Note: The `relativeIndex` refers to the relative index of the `item` being displayed on screen, as shown below
+Note: The functions of `refItemIndex` and `refItemIndexAfterUpdate` differ based on the value of `refIndexType`, as shown below
 
 
-```shell
-     trailing        relativeIndex
------------------  -----------------
-|     item4     |          4
-|     item3     |          3
-|     item2     |          2
-|     item1     |          1
-|     item0     |          0 
------------------  -----------------
-     leading
+```dart
+enum ChatScrollObserverRefIndexType {
+  ///     relativeIndex        trailing
+  ///
+  ///           6         |     item16    | cacheExtent
+  ///   ----------------- -----------------
+  ///           5         |     item15    |
+  ///           4         |     item14    |
+  ///           3         |     item13    | displaying
+  ///           2         |     item12    |
+  ///           1         |     item11    |
+  ///   ----------------- -----------------
+  ///           0         |     item10    | cacheExtent <---- start
+  ///
+  ///                          leading
+  relativeIndexStartFromCacheExtent,
+
+  ///     relativeIndex        trailing
+  ///
+  ///           5         |     item16    | cacheExtent
+  ///   ----------------- -----------------
+  ///           4         |     item15    |
+  ///           3         |     item14    |
+  ///           2         |     item13    | displaying
+  ///           1         |     item12    |
+  ///           0         |     item11    |             <---- start
+  ///   ----------------- -----------------
+  ///          -1         |     item10    | cacheExtent
+  ///
+  ///                          leading
+  relativeIndexStartFromDisplaying,
+
+  /// Directly specify the index of item.
+  itemIndex,
+}
 ```
 
-
-```shell
-     trailing        relativeIndex
------------------  -----------------
-|     item14    |          4
-|     item13    |          3
-|     item12    |          2
-|     item11    |          1
-|     item10    |          0 
------------------  -----------------
-     leading
-```
-
-Remember, your `refItemRelativeIndex` and `refItemRelativeIndexAfterUpdate` should point to the same message object whatever you set!
+Remember, your `refItemIndex` and `refItemIndexAfterUpdate` should point to the same message object whatever you set!
