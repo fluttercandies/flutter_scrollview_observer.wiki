@@ -1,8 +1,3 @@
-
-
-
-
-
 ## Usage
 Parameter description of `ListViewObserver`:
 
@@ -17,6 +12,8 @@ Parameter description of `ListViewObserver`:
 | `toNextOverPercent`       | `no`       | When the percentage of the first child widget is blocked reaches this value, the next child widget will be the first child that is displaying. The default value is `1`                 |
 | `autoTriggerObserveTypes` | `no`       | Used to set types those can trigger observe automatically                                                                                                                               |
 | `triggerOnObserveType`    | `no`       | Used to set the prerequisite for triggering [onObserve] callback and [onObserveAll] callback                                                                                            |
+| `customHandleObserve`    | `no`   | This callback is used to customize the observation logic and is used when the built-in observation logic does not meet your needs.         |
+| `customTargetRenderSliverType`    | `no`   | While maintaining the original observation logic, tell the package the `RenderSliver` to be observed, in order to support the observation of the list built by the third-party package.    |
 
 ### Method 1: General (Recommended)
 
@@ -321,7 +318,8 @@ extendedHandleObserve: (context) {
 
 | Property       | Type           | Desc                                            |
 | -------------- | -------------- | ----------------------------------------------- |
-| `sliver`       | `RenderSliver` | The target sliverList.                          |
+| `sliver`       | `RenderSliver` | The target sliver.                          |
+| `viewport`     | `RenderViewportBase` | The viewport of sliver.  |
 | `index`        | `int`          | The index of child widget.                      |
 | `renderObject` | `RenderBox`    | The renderObject `[RenderBox]` of child widget. |
 
@@ -338,4 +336,6 @@ extendedHandleObserve: (context) {
 | `layoutOffset`             | `double` | The layout offset of child widget.                              |
 | `leadingMarginToViewport`  | `double` | The margin from the top of the child widget to the viewport.    |
 | `trailingMarginToViewport` | `double` | The margin from the bottom of the child widget to the viewport. |
+| `visibleMainAxisSize`      | `double` | The visible size of the child widget in the main axis.          |
+| `visibleFraction`          | `double` | The visible fraction of the child widget on the corresponding sliver.  |
 | `displayPercentage`        | `double` | The display percentage of the current widget.                   |
