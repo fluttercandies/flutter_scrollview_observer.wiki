@@ -1,19 +1,20 @@
 ## Usage
 Parameter description of `ListViewObserver`:
 
-| `Parameter`               | `Required` | `Description`                                                                                                                                                                           |
-| ------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `child`                   | `yes`      | Create `[ListView]` as a child of `[ListViewObserver]`                                                                                                                                  |
-| `sliverListContexts`      | `no`       | In this callback, we need to return all `[BuildContext]` of the `[ListView]` those needs to be observed. This property is only used when `[BuildContext]` needs to be specified exactly |
-| `onObserve`               | `no`       | This callback can listen for information about the child widgets those are currently being displayed in the current first `[Sliver]`                                                    |
-| `onObserveAll`            | `no`       | This callback can listen for information about all the children of slivers that are currently being displayed. This callback is only needed when there are more than one `[Sliver]`     |
-| `leadingOffset`           | `no`       | The offset of the head of scroll view. Find the first child start at this offset.                                                                                                       |
-| `dynamicLeadingOffset`    | `no`       | This is a callback that provides `[leadingOffset]`, used when the leading offset in the head of the scroll view is dynamic. It has a higher priority than `[leadingOffset]`             |
-| `toNextOverPercent`       | `no`       | When the percentage of the first child widget is blocked reaches this value, the next child widget will be the first child that is displaying. The default value is `1`                 |
-| `autoTriggerObserveTypes` | `no`       | Used to set types those can trigger observe automatically                                                                                                                               |
-| `triggerOnObserveType`    | `no`       | Used to set the prerequisite for triggering [onObserve] callback and [onObserveAll] callback                                                                                            |
-| `customHandleObserve`    | `no`   | This callback is used to customize the observation logic and is used when the built-in observation logic does not meet your needs.         |
-| `customTargetRenderSliverType`    | `no`   | While maintaining the original observation logic, tell the package the `RenderSliver` to be observed, in order to support the observation of the list built by the third-party package.    |
+| `Parameter`                    | `Required` | `Description`                                                                                                                                                                                                                                                                  |
+| ------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `child`                        | `yes`      | Create `[ListView]` as a child of `[ListViewObserver]`                                                                                                                                                                                                                         |
+| `sliverListContexts`           | `no`       | In this callback, we need to return all `[BuildContext]` of the `[ListView]` those needs to be observed. This property is only used when `[BuildContext]` needs to be specified exactly                                                                                        |
+| `onObserve`                    | `no`       | This callback can listen for information about the child widgets those are currently being displayed in the current first `[Sliver]`                                                                                                                                           |
+| `onObserveAll`                 | `no`       | This callback can listen for information about all the children of slivers that are currently being displayed. This callback is only needed when there are more than one `[Sliver]`                                                                                            |
+| `leadingOffset`                | `no`       | The offset of the head of scroll view. Find the first child start at this offset.                                                                                                                                                                                              |
+| `dynamicLeadingOffset`         | `no`       | This is a callback that provides `[leadingOffset]`, used when the leading offset in the head of the scroll view is dynamic. It has a higher priority than `[leadingOffset]`                                                                                                    |
+| `toNextOverPercent`            | `no`       | When the percentage of the first child widget is blocked reaches this value, the next child widget will be the first child that is displaying. The default value is `1`                                                                                                        |
+| `scrollNotificationPredicate`  | `no`       | A predicate for [ScrollNotification], used to determine whether observation can be triggered. Usually used with `defaultScrollNotificationPredicate` to filter out unnecessary observation calculations caused by intervening scrolling widgets, thereby improving performance |
+| `autoTriggerObserveTypes`      | `no`       | Used to set types those can trigger observe automatically                                                                                                                                                                                                                      |
+| `triggerOnObserveType`         | `no`       | Used to set the prerequisite for triggering [onObserve] callback and [onObserveAll] callback                                                                                                                                                                                   |
+| `customHandleObserve`          | `no`       | This callback is used to customize the observation logic and is used when the built-in observation logic does not meet your needs.                                                                                                                                             |
+| `customTargetRenderSliverType` | `no`       | While maintaining the original observation logic, tell the package the `RenderSliver` to be observed, in order to support the observation of the list built by the third-party package.                                                                                        |
 
 ### Method 1: General (Recommended)
 
@@ -277,6 +278,27 @@ extendedHandleObserve: (context) {
 },
 ```
 
+### 1.7、`reattach`
+
+If your ScrollView is not laid out from the beginning but is loaded based on conditions, `scrollview_observer` cannot properly obtain the `BuildContext` corresponding to the ScrollView. In this case, you can use the `reattach` method to reattach when you are sure the ScrollView's layout is complete.
+
+```dart
+observerController.reattach();
+```
+
+> Suggestion: It's best to layout the ScrollView from the beginning.
+
+### 1.8、`observeIntervalForScrolling`
+
+Used to set the minimum waiting time to trigger observation during scrolling. Within this waiting time, scrolling will not trigger observation, reducing the number of observations and helping to improve performance.
+
+```dart
+final Duration observeIntervalForScrolling;
+
+observerController.observeIntervalForScrolling = Duration(milliseconds: 500);
+```
+
+The default value is `Duration.zero`, and you can set it according to your own needs.
 
 ## Model Property
 
@@ -284,58 +306,67 @@ extendedHandleObserve: (context) {
 
 > The base class of the observing data.
 
-| Property                   | Type           | Desc                                                         |
-| -------------------------- | -------------- | ------------------------------------------------------------ |
-| `sliver`                   | `RenderSliver` | The target sliver.                                           |
-| `visible`                  | `bool`         | Whether this sliver should be painted.                       |
-| `displayingChildIndexList` | `List<int>`    | Stores index list for children widgets those are displaying. |
-| `axis`                     | `Axis`         | The axis of sliver.                                          |
-| `scrollOffset`             | `double`       | The scroll offset of sliver.                                 |
+| Property                   | Type                 | Desc                                                         |
+| -------------------------- | -------------------- | ------------------------------------------------------------ |
+| `visible`                  | `bool`               | Whether this sliver should be painted.                       |
+| `sliver`                   | `RenderSliver`       | The target sliver.                                           |
+| `viewport`                 | `RenderViewportBase` | The viewport of sliver.                                      |
+| `displayingChildIndexList` | `List<int>`          | Stores index list for children widgets those are displaying. |
+| `axis`                     | `Axis`               | The axis of sliver.                                          |
+| `scrollOffset`             | `double`             | The scroll offset of sliver.                                 |
 
 ### `ListViewObserveModel`
 
 > A special observing models which inherits from the `ObserveModel` for `ListView` and `SliverList`.
 
-| Property                   | Type                                        | Desc                                                             |
-| -------------------------- | ------------------------------------------- | ---------------------------------------------------------------- |
-| `sliver`                   | `RenderSliverMultiBoxAdaptor`               | The target sliverList.                                           |
-| `firstChild`               | `ListViewObserveDisplayingChildModel`       | The observing data of the first child widget that is displaying. |
-| `displayingChildModelList` | `List<ListViewObserveDisplayingChildModel>` | Stores observing model list of displaying children widgets.      |
+| Property                   | Type                                            | Desc                                                             |
+| -------------------------- | ----------------------------------------------- | ---------------------------------------------------------------- |
+| `sliver`                   | `RenderSliverMultiBoxAdaptor`                   | The target sliverList.                                           |
+| `firstChild`               | `ListViewObserveDisplayingChildModel`           | The observing data of the first child widget that is displaying. |
+| `displayingChildModelList` | `List<ListViewObserveDisplayingChildModel>`     | Stores observing model list of displaying children widgets.      |
+| `displayingChildModelMap`  | `Map<int, ListViewObserveDisplayingChildModel>` | Stores observing model map of displaying children widgets.       |
 
 ### `GridViewObserveModel`
 
 > A special observing models which inherits from the `ObserveModel` for `GridView` and `SliverGrid`.
 
-| Property                   | Type                                        | Desc                                                         |
-| -------------------------- | ------------------------------------------- | ------------------------------------------------------------ |
-| `sliverGrid`               | `RenderSliverGrid`                          | The target sliverGrid.                                       |
-| `firstGroupChildList`      | `List<GridViewObserveDisplayingChildModel>` | The observing datas of first group displaying child widgets. |
-| `displayingChildModelList` | `List<GridViewObserveDisplayingChildModel>` | Stores observing model list of displaying children widgets.  |
+| Property                   | Type                                            | Desc                                                         |
+| -------------------------- | ----------------------------------------------- | ------------------------------------------------------------ |
+| `sliverGrid`               | `RenderSliverGrid`                              | The target sliverGrid.                                       |
+| `firstGroupChildList`      | `List<GridViewObserveDisplayingChildModel>`     | The observing datas of first group displaying child widgets. |
+| `displayingChildModelList` | `List<GridViewObserveDisplayingChildModel>`     | Stores observing model list of displaying children widgets.  |
+| `displayingChildModelMap`  | `Map<int, GridViewObserveDisplayingChildModel>` | Stores observing model map of displaying children widgets.   |
 
 ### `ObserveDisplayingChildModel`
 
 > Data information about the child widget that is currently being displayed.
 
-| Property       | Type           | Desc                                            |
-| -------------- | -------------- | ----------------------------------------------- |
-| `sliver`       | `RenderSliver` | The target sliver.                          |
-| `viewport`     | `RenderViewportBase` | The viewport of sliver.  |
-| `index`        | `int`          | The index of child widget.                      |
-| `renderObject` | `RenderBox`    | The renderObject `[RenderBox]` of child widget. |
+| Property       | Type                 | Desc                                            |
+| -------------- | -------------------- | ----------------------------------------------- |
+| `sliver`       | `RenderSliver`       | The target sliver.                              |
+| `viewport`     | `RenderViewportBase` | The viewport of sliver.                         |
+| `index`        | `int`                | The index of child widget.                      |
+| `renderObject` | `RenderBox`          | The renderObject `[RenderBox]` of child widget. |
 
 ### `ObserveDisplayingChildModelMixin`
 
 > The currently displayed child widgets data information, is for `ObserveDisplayingChildModel` supplement.
 
-| Property                   | Type     | Desc                                                            |
-| -------------------------- | -------- | --------------------------------------------------------------- |
-| `axis`                     | `Axis`   | The axis of sliver.                                             |
-| `size`                     | `Size`   | The size of child widget.                                       |
-| `mainAxisSize`             | `double` | The size of child widget on the main axis.                      |
-| `scrollOffset`             | `double` | The scroll offset of sliver.                                    |
-| `layoutOffset`             | `double` | The layout offset of child widget.                              |
-| `leadingMarginToViewport`  | `double` | The margin from the top of the child widget to the viewport.    |
-| `trailingMarginToViewport` | `double` | The margin from the bottom of the child widget to the viewport. |
-| `visibleMainAxisSize`      | `double` | The visible size of the child widget in the main axis.          |
-| `visibleFraction`          | `double` | The visible fraction of the child widget on the corresponding sliver.  |
-| `displayPercentage`        | `double` | The display percentage of the current widget.                   |
+| Property                   | Type     | Desc                                                                               |
+| -------------------------- | -------- | ---------------------------------------------------------------------------------- |
+| `axis`                     | `Axis`   | The axis of sliver.                                                                |
+| `size`                     | `Size`   | The size of child widget.                                                          |
+| `mainAxisSize`             | `double` | The size of child widget on the main axis.                                         |
+| `scrollOffset`             | `double` | The scroll offset of sliver.                                                       |
+| `overlap`                  | `double` | The overlap of sliver.                                                             |
+| `paintExtent`              | `double` | The amount of currently visible visual space to the sliver.                        |
+| `precedingScrollExtent`    | `double` | The precedingScrollExtent of sliver.                                               |
+| `layoutOffset`             | `double` | The layout offset of child widget.                                                 |
+| `viewportHasPixels`        | `bool`   | Whether the [pixels] property of viewport is available.                            |
+| `viewportMainAxisExtent`   | `double` | The number of pixels the viewport can display in the main axis.                    |
+| `viewportPixels`           | `double` | The number of pixels to offset the children in the opposite of the axis direction. |
+| `leadingMarginToViewport`  | `double` | The margin from the top of the child widget to the viewport.                       |
+| `trailingMarginToViewport` | `double` | The margin from the bottom of the child widget to the viewport.                    |
+| `visibleMainAxisSize`      | `double` | The visible size of the child widget in the main axis.                             |
+| `visibleFraction`          | `double` | The visible fraction of the child widget on the corresponding sliver.              |
+| `displayPercentage`        | `double` | The display percentage of the current widget.                                      |
