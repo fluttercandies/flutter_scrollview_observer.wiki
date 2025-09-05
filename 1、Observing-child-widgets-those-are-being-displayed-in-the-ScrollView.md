@@ -247,9 +247,17 @@ Some Widgets and corresponding RenderObjects.
 
 | Package | Widget | RenderObject |
 | - | - | - |
-| [loading_more_list](https://pub.dev/packages/loading_more_list) | `LoadingMoreList` | `ExtendedRenderSliverList` <br> `ExtendedRenderSliverGrid` |
-| [waterfall_flow](https://pub.dev/packages/waterfall_flow) | `WaterfallFlow` | `RenderSliverWaterfallFlow` |
-| [flutter_staggered_grid_view](https://pub.dev/packages/flutter_staggered_grid_view) | `MasonryGridView ` | `RenderSliverMasonryGrid ` |
+| Flutter | PageView | RenderSliverFillViewport |
+| [loading_more_list](https://pub.dev/packages/loading_more_list) | LoadingMoreList | ExtendedRenderSliverList <br> ExtendedRenderSliverGrid |
+| [waterfall_flow](https://pub.dev/packages/waterfall_flow) | WaterfallFlow | RenderSliverWaterfallFlow |
+| [flutter_staggered_grid_view](https://pub.dev/packages/flutter_staggered_grid_view) | MasonryGridView | RenderSliverMasonryGrid |
+
+The corresponding RenderObject can be found as shown in the following figure.
+
+| ListView | PageView |
+| - | - |
+| RenderSliverList | RenderSliverFillViewport |
+| ![](https://github.com/user-attachments/assets/f207a97e-4b44-48d4-877a-ed889e64424f) | ![](https://github.com/user-attachments/assets/e8178cd4-6645-4d73-9b8b-0c2c94fa639a) |
 
 ### 1.5、Callback `customHandleObserve`
 
