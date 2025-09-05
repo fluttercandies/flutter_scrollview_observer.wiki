@@ -245,7 +245,7 @@ customTargetRenderSliverType: (renderObj) {
 
 Some Widgets and corresponding RenderObjects.
 
-| Package | RenderObject | Widget |
+| Package | Widget | RenderObject |
 | - | - | - |
 | [loading_more_list](https://pub.dev/packages/loading_more_list) | `LoadingMoreList` | `ExtendedRenderSliverList` <br> `ExtendedRenderSliverGrid` |
 | [waterfall_flow](https://pub.dev/packages/waterfall_flow) | `WaterfallFlow` | `RenderSliverWaterfallFlow` |
