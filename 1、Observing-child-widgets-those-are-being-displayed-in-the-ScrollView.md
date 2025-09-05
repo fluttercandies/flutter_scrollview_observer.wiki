@@ -243,6 +243,14 @@ customTargetRenderSliverType: (renderObj) {
 },
 ```
 
+Some Widgets and corresponding RenderObjects.
+
+| Package | RenderObject | Widget |
+| - | - | - |
+| [loading_more_list](https://pub.dev/packages/loading_more_list) | `LoadingMoreList` | `ExtendedRenderSliverList` <br> `ExtendedRenderSliverGrid` |
+| [waterfall_flow](https://pub.dev/packages/waterfall_flow) | `WaterfallFlow` | `RenderSliverWaterfallFlow` |
+| [flutter_staggered_grid_view](https://pub.dev/packages/flutter_staggered_grid_view) | `MasonryGridView ` | `RenderSliverMasonryGrid ` |
+
 ### 1.5、Callback `customHandleObserve`
 
 This callback is used to customize the observation logic and is used when the built-in observation logic does not meet your needs.
