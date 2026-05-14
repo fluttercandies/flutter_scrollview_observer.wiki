@@ -209,8 +209,8 @@ See the end of this section for property descriptions.
 observerController = ListObserverController(controller: scrollController)
   ..initialIndexModel = ObserverIndexPositionModel(
     index: 10,
-    isFixedHeight = true,
-    alignment = 0.5,
+    isFixedHeight: true,
+    alignment: 0.5,
   );
 ```
 
